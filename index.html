@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой Финансовый Трекер</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1><i class="fas fa-wallet"></i> Мой Финансовый Трекер</h1>
+                <div class="header-info">
+                    <p class="creator">Создатель: <a href="https://t.me/alenakladko" target="_blank" class="telegram-link">
+                        <i class="fab fa-telegram"></i> Алена Кладько
+                    </a></p>
+                </div>
+            </div>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-button active" data-tab="dashboard">
+                <i class="fas fa-chart-line"></i> Дашборд
+            </button>
+            <button class="tab-button" data-tab="income">
+                <i class="fas fa-arrow-up"></i> Доходы
+            </button>
+            <button class="tab-button" data-tab="expense">
+                <i class="fas fa-arrow-down"></i> Расходы
+            </button>
+            <button class="tab-button" data-tab="categories">
+                <i class="fas fa-tags"></i> Категории
+            </button>
+        </nav>
+
+        <!-- Дашборд -->
+        <div id="dashboard" class="tab-content active">
+            <div class="summary-cards">
+                <div class="summary-card income-card">
+                    <div class="card-icon"><i class="fas fa-arrow-up"></i></div>
+                    <div class="card-info">
+                        <h3>Всего доходов</h3>
+                        <p class="amount" id="totalIncome">0 ₽</p>
+                    </div>
+                </div>
+                <div class="summary-card expense-card">
+                    <div class="card-icon"><i class="fas fa-arrow-down"></i></div>
+                    <div class="card-info">
+                        <h3>Всего расходов</h3>
+                        <p class="amount" id="totalExpense">0 ₽</p>
+                    </div>
+                </div>
+                <div class="summary-card balance-card">
+                    <div class="card-icon"><i class="fas fa-balance-scale"></i></div>
+                    <div class="card-info">
+                        <h3>Баланс</h3>
+                        <p class="amount" id="balance">0 ₽</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <h3>Распределение доходов по категориям</h3>
+                    <canvas id="incomeChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Распределение расходов по категориям</h3>
+                    <canvas id="expenseChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3>История доходов и расходов</h3>
+                <canvas id="historyChart"></canvas>
+            </div>
+
+            <div class="recent-transactions">
+                <h3>Последние транзакции</h3>
+                <div id="recentTransactionsList"></div>
+            </div>
+        </div>
+
+        <!-- Доходы -->
+        <div id="income" class="tab-content">
+            <div class="section-header">
+                <h2>Доходы</h2>
+                <button class="btn btn-primary" id="addIncomeBtn">
+                    <i class="fas fa-plus"></i> Добавить доход
+                </button>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-card">
+                    <h4>Всего доходов</h4>
+                    <p class="stat-value income-color" id="incomeTotal">0 ₽</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Количество записей</h4>
+                    <p class="stat-value" id="incomeCount">0</p>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3>Доходы по категориям</h3>
+                <canvas id="incomeByCategoryChart"></canvas>
+            </div>
+
+            <div class="transactions-list">
+                <h3>Все доходы</h3>
+                <div class="filters">
+                    <input type="text" id="incomeSearchFilter" placeholder="Поиск...">
+                    <select id="incomeCategoryFilter">
+                        <option value="">Все категории</option>
+                    </select>
+                    <input type="date" id="incomeStartDate">
+                    <input type="date" id="incomeEndDate">
+                    <button class="btn btn-secondary" id="clearIncomeFilters">Сбросить</button>
+                </div>
+                <div id="incomeList"></div>
+            </div>
+        </div>
+
+        <!-- Расходы -->
+        <div id="expense" class="tab-content">
+            <div class="section-header">
+                <h2>Расходы</h2>
+                <button class="btn btn-primary" id="addExpenseBtn">
+                    <i class="fas fa-plus"></i> Добавить расход
+                </button>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-card">
+                    <h4>Всего расходов</h4>
+                    <p class="stat-value expense-color" id="expenseTotal">0 ₽</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Количество записей</h4>
+                    <p class="stat-value" id="expenseCount">0</p>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3>Расходы по категориям</h3>
+                <canvas id="expenseByCategoryChart"></canvas>
+            </div>
+
+            <div class="transactions-list">
+                <h3>Все расходы</h3>
+                <div class="filters">
+                    <input type="text" id="expenseSearchFilter" placeholder="Поиск...">
+                    <select id="expenseCategoryFilter">
+                        <option value="">Все категории</option>
+                    </select>
+                    <input type="date" id="expenseStartDate">
+                    <input type="date" id="expenseEndDate">
+                    <button class="btn btn-secondary" id="clearExpenseFilters">Сбросить</button>
+                </div>
+                <div id="expenseList"></div>
+            </div>
+        </div>
+
+        <!-- Категории -->
+        <div id="categories" class="tab-content">
+            <h2>Управление категориями</h2>
+            
+            <div class="categories-grid">
+                <div class="category-section">
+                    <h3>Категории доходов</h3>
+                    <div class="category-input-group">
+                        <input type="text" id="newIncomeCategory" placeholder="Новая категория дохода">
+                        <button class="btn btn-primary" id="addIncomeCategoryBtn">
+                            <i class="fas fa-plus"></i> Добавить
+                        </button>
+                    </div>
+                    <div id="incomeCategoriesList" class="categories-list"></div>
+                </div>
+
+                <div class="category-section">
+                    <h3>Категории расходов</h3>
+                    <div class="category-input-group">
+                        <input type="text" id="newExpenseCategory" placeholder="Новая категория расхода">
+                        <button class="btn btn-primary" id="addExpenseCategoryBtn">
+                            <i class="fas fa-plus"></i> Добавить
+                        </button>
+                    </div>
+                    <div id="expenseCategoriesList" class="categories-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для добавления дохода -->
+    <div id="incomeModal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-modal="incomeModal">&times;</span>
+            <h2>Добавить доход</h2>
+            <form id="incomeForm">
+                <div class="form-group">
+                    <label for="incomeAmount">Сумма (₽)</label>
+                    <input type="number" id="incomeAmount" required min="0" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label for="incomeCategory">Категория</label>
+                    <select id="incomeCategory" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="incomeDescription">Описание</label>
+                    <input type="text" id="incomeDescription" required>
+                </div>
+                <div class="form-group">
+                    <label for="incomeDate">Дата</label>
+                    <input type="date" id="incomeDate" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-save"></i> Сохранить
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно для добавления расхода -->
+    <div id="expenseModal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-modal="expenseModal">&times;</span>
+            <h2>Добавить расход</h2>
+            <form id="expenseForm">
+                <div class="form-group">
+                    <label for="expenseAmount">Сумма (₽)</label>
+                    <input type="number" id="expenseAmount" required min="0" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label for="expenseCategory">Категория</label>
+                    <select id="expenseCategory" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="expenseDescription">Описание</label>
+                    <input type="text" id="expenseDescription" required>
+                </div>
+                <div class="form-group">
+                    <label for="expenseDate">Дата</label>
+                    <input type="date" id="expenseDate" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-save"></i> Сохранить
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
